@@ -31,6 +31,15 @@ dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--line);border-ra
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{--tone:#d1fa6e;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#171a16;display:flex;flex-direction:column;transition:border-color .2s}.card:hover{border-color:var(--tone)}.card[hidden]{display:none}.art{height:144px;display:grid;place-items:center;overflow:hidden;color:var(--tone);border-bottom:1px solid var(--line);background:radial-gradient(circle,#3c4437 1px,transparent 1.4px) center/14px 14px,radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 13%,#131612),#131612 75%)}.pixels{display:grid;grid-template-columns:repeat(7,8px);gap:4px;transform:rotate(-8deg);transition:transform .25s}.card:hover .pixels{transform:rotate(0) scale(1.12)}.pixels i{width:8px;height:8px;border-radius:2px}.pixels .on{background:currentColor;box-shadow:0 0 12px currentColor}.body{display:flex;flex-direction:column;align-items:flex-start;padding:18px;flex:1}.genre{font:13px var(--mono);color:var(--tone)}.body h3{margin:5px 0 7px;font-size:23px;letter-spacing:-.04em}.body p{margin:0 0 18px;color:var(--muted)}.action{margin-top:auto}.pending{margin-top:auto;color:var(--muted);font:13px var(--mono);padding-block:8px}footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font:14px var(--mono)}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.wrap{width:calc(100% - 32px)}.grid{grid-template-columns:1fr}.hero:after{background:linear-gradient(90deg,#101210 10%,transparent)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="../shikaku/vendor/supabase-2.86.0.min.js"></script>
+<script defer src="./account.js"></script>
+<style>
+.account-form{display:grid;gap:12px;margin-top:16px}.account-form[hidden]{display:none}
+.account-form label{display:grid;gap:4px}.account-form input{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.account-form input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.account-status:empty{display:none}.account-email{overflow-wrap:anywhere}
+</style>
 </head>
 <body id="sus">
 <header><div class="blocks header-blocks" aria-hidden="true"></div><div class="wrap bar"><a href="#sus" class="brand"><img class="mark" src="data:image/png;base64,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" width="30" height="30" alt="">AI Games</a><button type="button" class="login" id="open-login" aria-haspopup="dialog">Logare</button></div></header>
@@ -41,15 +50,24 @@ dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--line);border-ra
 </main><footer><div class="wrap footer-copy">AI Games, Made by AI for human use <svg class="pixel-face" viewBox="0 0 11 11" shape-rendering="crispEdges" role="img" aria-label="Emoticon cu limba scoasă"><path fill="#d1fa6e" d="M2 0h7v1h1v1h1v7h-1v1H9v1H2v-1H1V9H0V2h1V1h1z"/><path fill="#101210" d="M2 3h2v2H2zm5 0h2v2H7zM2 6h7v2H8v1H3V8H2z"/><path fill="#ff8daf" d="M5 7h3v3H5z"/></svg></div></footer>
 <dialog id="login-dialog" aria-labelledby="login-title">
   <h2 id="login-title">Logare</h2>
-  <p>Autentificarea va fi disponibilă după conectarea conturilor.</p>
-  <form method="dialog"><button class="login" autofocus>Închide</button></form>
+  <p id="account-email" class="account-email" hidden></p>
+  <form id="account-form" class="account-form">
+    <label>Email <input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+    <label>Parolă <input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="login" type="submit">Conectează-te</button>
+  </form>
+  <p id="account-status" class="account-status" role="status"></p>
+  <form method="dialog" class="account-actions">
+    <button id="account-signout" class="login" type="button" hidden>Deconectare</button>
+    <button class="login">Închide</button>
+  </form>
 </dialog>
 <script>
 const games = [
-  {name:'Shikaku', genre:'Puzzle', tone:'#d1fa6e', desc:'Împarte tabla în dreptunghiuri. Fiecare număr îți spune cât de mare trebuie să fie dreptunghiul său.', url:'https://shikaku-draft.zota-andrei.chatgpt.site', pixels:['1111111','1001001','1001001','1111111','1000101','1000101','1111111']},
+  {name:'Shikaku', genre:'Puzzle', tone:'#d1fa6e', desc:'Împarte tabla în dreptunghiuri. Fiecare număr îți spune cât de mare trebuie să fie dreptunghiul său.', url:'https://anzosafe-oss.github.io/shikaku/', pixels:['1111111','1001001','1001001','1111111','1000101','1000101','1111111']},
   {name:'Block Nova', genre:'Puzzle', tone:'#9eafff', desc:'Rotește blocurile care cad și așază-le ca să completezi linii și să-ți depășești recordul.', url:'https://block-nova-neon-glass.zota-andrei.chatgpt.site', pixels:['0011100','0001000','0000000','1000001','1100011','1110011','1111011']},
-  {name:'Number Nova', genre:'Puzzle', tone:'#ffb58b', desc:'Unește piese cu aceeași valoare și construiește piese din ce în ce mai mari.', url:'https://number-nova-anzo.zota-andrei.chatgpt.site', pixels:['1100110','1100110','0000000','0011100','0010100','0011100','0000000']},
-  {name:'Avioanele', genre:'Strategie', tone:'#8be6f5', desc:'Ascunde-ți avioanele pe tablă și descoperă-le pe cele ale adversarilor. Pentru 2–4 jucători.', url:'https://avioanele-anzo.zota-andrei.chatgpt.site', pixels:['0001000','0001000','1111111','0001000','0001000','0011100','0001000']},
+  {name:'Number Nova', genre:'Puzzle', tone:'#ffb58b', desc:'Unește piese cu aceeași valoare și construiește piese din ce în ce mai mari.', url:'https://anzosafe-oss.github.io/number-nova/', pixels:['1100110','1100110','0000000','0011100','0010100','0011100','0000000']},
+  {name:'Avioanele', genre:'Strategie', tone:'#8be6f5', desc:'Ascunde-ți avioanele pe tablă și descoperă-le pe cele ale adversarilor. Pentru 2–4 jucători.', url:'https://anzosafe-oss.github.io/avioanele/', pixels:['0001000','0001000','1111111','0001000','0001000','0011100','0001000']},
   {name:'The Forgotten Hour', genre:'Aventură', tone:'#f3cd85', desc:'Explorează mecanisme ascunse, rezolvă puzzle-uri și descoperă povestea orei uitate.', pixels:['0111110','0100010','0010100','0001000','0010100','0100010','0111110']}
 ];
 function drawPixels(container, game) {
@@ -93,9 +111,6 @@ function updateHeaderAnimation() {
 window.addEventListener('scroll', updateHeaderAnimation, {passive: true});
 window.addEventListener('resize', updateHeaderAnimation);
 updateHeaderAnimation();
-
-const loginDialog = document.querySelector('#login-dialog');
-document.querySelector('#open-login').addEventListener('click', () => loginDialog.showModal());
 
 const grid = document.querySelector('.grid');
 const filters = [...document.querySelectorAll('[data-filter]')];
